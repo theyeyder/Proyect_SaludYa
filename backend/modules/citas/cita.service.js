@@ -1,29 +1,53 @@
-/**
- * Registra una nueva cita médica.
- *
- * @async
- * @function crearCita
- * @param {Object} datosCita Información de la cita.
- * @returns {Promise<Object>} Cita registrada.
- */
-
 const Cita = require("./cita.model");
 
-exports.crear = async (data) => {
-  const existe = await Cita.findOne({
-    fecha: data.fecha,
-    hora: data.hora,
-    medicoId: data.medicoId,
+/**
+ * Busca conflictos de disponibilidad de citas medicas.
+ *
+ * @async
+ * @param {Object} datos Datos de disponibilidad.
+ * @param {string} [idExcluir] Identificador de la cita actual.
+ * @returns {Promise<Object|null>} Cita coincidente.
+ */
+async function buscarConflictoCita(
+  { fecha, hora, medicoId },
+  idExcluir
+) {
+  const filtro = {
+    fecha,
+    hora,
+    medicoId,
     estado: { $ne: "Cancelada" },
-  });
+  };
+
+  if (idExcluir !== undefined) {
+    filtro._id = { $ne: idExcluir };
+  }
+
+  return Cita.findOne(filtro);
+}
+
+/**
+ * Registra una nueva cita medica.
+ *
+ * @async
+ * @param {Object} data Informacion de la cita.
+ * @returns {Promise<Object>} Cita registrada.
+ */
+exports.crear = async (data) => {
+  const existe = await buscarConflictoCita(data);
 
   if (existe) {
-    throw new Error("Ya existe una cita en esa fecha y hora");
+    throw new Error(
+      "Ya existe una cita en esa fecha y hora"
+    );
   }
 
   return Cita.create(data);
 };
 
+/**
+ * Lista las citas medicas.
+ */
 exports.listar = async (fecha) => {
   if (fecha) {
     return Cita.find({ fecha }).sort({ hora: 1 });
@@ -32,6 +56,9 @@ exports.listar = async (fecha) => {
   return Cita.find().sort({ createdAt: -1 });
 };
 
+/**
+ * Actualiza el estado de una cita.
+ */
 exports.actualizarEstado = async (id, estado) => {
   return Cita.findByIdAndUpdate(
     id,
@@ -40,6 +67,9 @@ exports.actualizarEstado = async (id, estado) => {
   );
 };
 
+/**
+ * Reprograma una cita medica existente.
+ */
 exports.reprogramar = async (id, fecha, hora) => {
   const citaActual = await Cita.findById(id);
 
@@ -47,16 +77,19 @@ exports.reprogramar = async (id, fecha, hora) => {
     throw new Error("Cita no encontrada");
   }
 
-  const existe = await Cita.findOne({
-    _id: { $ne: id },
-    fecha,
-    hora,
-    medicoId: citaActual.medicoId,
-    estado: { $ne: "Cancelada" },
-  });
+  const existe = await buscarConflictoCita(
+    {
+      fecha,
+      hora,
+      medicoId: citaActual.medicoId,
+    },
+    id
+  );
 
   if (existe) {
-    throw new Error("Ya existe otra cita en esa fecha y hora");
+    throw new Error(
+      "Ya existe otra cita en esa fecha y hora"
+    );
   }
 
   return Cita.findByIdAndUpdate(
@@ -70,15 +103,14 @@ exports.reprogramar = async (id, fecha, hora) => {
   );
 };
 
+/**
+ * Edita los datos de una cita medica.
+ */
 exports.editar = async (id, data) => {
-
-  const existe = await Cita.findOne({
-    _id: { $ne: id },
-    fecha: data.fecha,
-    hora: data.hora,
-    medicoId: data.medicoId,
-    estado: { $ne: "Cancelada" },
-  });
+  const existe = await buscarConflictoCita(
+    data,
+    id
+  );
 
   if (existe) {
     throw new Error(
