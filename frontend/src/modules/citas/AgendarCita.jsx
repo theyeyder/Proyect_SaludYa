@@ -1,10 +1,11 @@
+import { apiUrl } from "../../api/config.js";
 import { useEffect, useState } from "react";
 import "./citas.css";
 
-const API_CITAS = "https://proyect-saludya-backend.onrender.com/api/citas";
-const API_PACIENTES = "https://proyect-saludya-backend.onrender.com/api/pacientes";
-const API_MEDICOS = "https://proyect-saludya-backend.onrender.com/api/usuarios";
-const API_TIPOS_CONSULTA = "https://proyect-saludya-backend.onrender.com/api/tipos-consulta";
+const API_CITAS = apiUrl("citas");
+const API_PACIENTES = apiUrl("pacientes");
+const API_MEDICOS = apiUrl("usuarios");
+const API_TIPOS_CONSULTA = apiUrl("tipos-consulta");
 
 const meses = [
   "Enero",

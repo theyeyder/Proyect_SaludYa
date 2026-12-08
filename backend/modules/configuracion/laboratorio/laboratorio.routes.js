@@ -1,14 +1,15 @@
+const asyncRoute = require("../../../utils/asyncRoute");
 const router = require("express").Router();
 
 const controller = require("./laboratorio.controller");
 
-router.get("/", controller.obtener);
+router.get("/", asyncRoute(controller.obtener));
 
-router.post("/", controller.crear);
+router.post("/", asyncRoute(controller.crear));
 
-router.put("/:id", controller.actualizar);
+router.put("/:id", asyncRoute(controller.actualizar));
 
-router.patch("/:id/estado", controller.cambiarEstado);
+router.patch("/:id/estado", asyncRoute(controller.cambiarEstado));
 
 
 module.exports = router;

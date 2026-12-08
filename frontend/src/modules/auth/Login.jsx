@@ -73,7 +73,7 @@ export default function Login() {
           window.location.href = "/";
         }, 500);
       } else {
-        setMensaje(data.mensaje || "Credenciales incorrectas");
+        setMensaje(data.message || data.mensaje || "Credenciales incorrectas");
       }
     } catch (error) {
       setMensaje("Error al conectar con el servidor");

@@ -1,3 +1,4 @@
+import { leerUsuario } from "../../utils/session.js";
 import "./home.css";
 
 const modulosPorRol = {
@@ -83,9 +84,7 @@ documentos: {
 
 export default function Home() {
 
-  const usuario = JSON.parse(
-    localStorage.getItem("usuario") || "null"
-  );
+  const usuario = leerUsuario();
 
   const rol = usuario?.nivelAcceso || "";
 

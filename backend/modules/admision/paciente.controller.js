@@ -1,34 +1,15 @@
 const service = require("./paciente.service");
 
-function calcularEdad(fecha) {
-  if (!fecha) return 0;
-
-  const hoy = new Date();
-  const nacimiento = new Date(fecha);
-
-  let edad = hoy.getFullYear() - nacimiento.getFullYear();
-  const mes = hoy.getMonth() - nacimiento.getMonth();
-
-  if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
-    edad--;
-  }
-
-  return edad >= 0 ? edad : 0;
-}
+const {
+  validarCamposObligatorios,
+  prepararDatosPaciente,
+} = require("./paciente.utils");
 
 async function crearPaciente(req, res) {
   try {
     const data = { ...req.body };
 
-    if (
-      !data.nombres ||
-      !data.tipoIdentificacion ||
-      !data.numeroIdentificacion ||
-      !data.ciudad ||
-      !data.direccion ||
-      !data.fechaNacimiento ||
-      !data.sexo
-    ) {
+    if (!validarCamposObligatorios(data)) {
       return res.status(400).json({
         ok: false,
         message: "Todos los campos obligatorios deben estar completos",
@@ -47,13 +28,9 @@ async function crearPaciente(req, res) {
       });
     }
 
-    data.edad = calcularEdad(data.fechaNacimiento);
+    const datosPreparados = prepararDatosPaciente(data);
 
-    if (data.alergico === "No") {
-      data.detalleAlergia = "";
-    }
-
-    const paciente = await service.crearPaciente(data);
+    const paciente = await service.crearPaciente(datosPreparados);
 
     return res.json({
       ok: true,
@@ -97,6 +74,7 @@ async function buscarPacientePorDocumento(req, res) {
     return res.json({ ok: true, data: paciente });
   } catch (error) {
     console.error("ERROR AL BUSCAR PACIENTE:", error);
+
     return res.status(500).json({
       ok: false,
       message: "Error al buscar paciente",
@@ -104,6 +82,7 @@ async function buscarPacientePorDocumento(req, res) {
     });
   }
 }
+
 async function obtenerPacientes(req, res) {
   try {
     const pacientes = await service.obtenerPacientes();
@@ -128,33 +107,19 @@ async function actualizarPaciente(req, res) {
     const { id } = req.params;
     const data = { ...req.body };
 
-    if (
-      !data.nombres ||
-      !data.tipoIdentificacion ||
-      !data.numeroIdentificacion ||
-      !data.ciudad ||
-      !data.direccion ||
-      !data.fechaNacimiento ||
-      !data.sexo
-    ) {
+    if (!validarCamposObligatorios(data)) {
       return res.status(400).json({
         ok: false,
         message: "Todos los campos obligatorios deben estar completos",
       });
     }
 
-    if (data.fechaNacimiento) {
-      data.edad = calcularEdad(data.fechaNacimiento);
-    }
-
-    if (data.alergico === "No") {
-      data.detalleAlergia = "";
-    }
+    const datosPreparados = prepararDatosPaciente(data);
 
     // Validar duplicado al editar tipo/número de identificación
     const existente = await service.buscarPacientePorDocumento(
-      data.tipoIdentificacion,
-      data.numeroIdentificacion
+      datosPreparados.tipoIdentificacion,
+      datosPreparados.numeroIdentificacion
     );
 
     if (existente && String(existente._id) !== String(id)) {
@@ -164,7 +129,10 @@ async function actualizarPaciente(req, res) {
       });
     }
 
-    const paciente = await service.actualizarPaciente(id, data);
+    const paciente = await service.actualizarPaciente(
+      id,
+      datosPreparados
+    );
 
     if (!paciente) {
       return res.status(404).json({

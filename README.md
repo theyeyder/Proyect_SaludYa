@@ -1,492 +1,237 @@
-# SaludYa - README de Pruebas de Software
-
-## El repositorio de SaludYa cuenta con un archivo README que documenta los aspectos fundamentales del proyecto.
-
-# Contenido del README
-Descripción general del sistema SaludYa.
-Objetivos del proyecto.
-Tecnologías utilizadas.
-Arquitectura general del sistema.
-Requisitos previos.
-Instalación local.
-Configuración de variables de entorno.
-Ejecución del frontend y backend.
-Despliegue en producción.
-Pruebas automatizadas.
-Estructura de carpetas.
-Información de los autores.
-
-El README facilita la instalación, ejecución y comprensión general del proyecto por parte de nuevos desarrolladores.
-
-# Documentación de API
-
-La API REST del backend fue documentada mediante Swagger, permitiendo consultar de forma interactiva los endpoints disponibles del sistema.
-
-# Endpoints documentados
-Autenticación
-POST /api/auth/login
-Pacientes
-GET /api/pacientes
-POST /api/pacientes
-PUT /api/pacientes/:id
-DELETE /api/pacientes/:id
-Citas
-GET /api/citas
-POST /api/citas
-PUT /api/citas/:id
-DELETE /api/citas/:id
-Historias Clínicas
-GET /api/historias
-POST /api/historias
-Facturación
-GET /api/facturas
-POST /api/facturas
-Configuración
-GET /api/usuarios
-POST /api/usuarios
-GET /api/medicos
-POST /api/medicos
-GET /api/procedimientos
-POST /api/procedimientos
-GET /api/laboratorios
-POST /api/laboratorios
-
-La documentación Swagger permite realizar pruebas y visualizar la estructura de las peticiones y respuestas del sistema.
-
-# Documentación del código
-
-Se implementó documentación interna mediante comentarios descriptivos y estructura modular del código.
-
-## Ejemplo de documentación JSDoc
-/**
- * Autentica un usuario del sistema
- * @param {Object} credenciales
- * @param {string} credenciales.username
- * @param {string} credenciales.password
- * @returns {Object} Token JWT y datos del usuario
- */
-async function login(credenciales) {
-  ...
-}
-Componentes documentados
-Controladores
-Servicios
-Modelos
-Utilidades JWT
-Configuración de conexión MongoDB
-Componentes principales de React
-
-La documentación facilita futuras tareas de mantenimiento y evolución del sistema.
-
-## 1. Descripción general
-
-Este README documenta las pruebas de software configuradas para el proyecto **SaludYa**, sistema web para la gestión clínica y administrativa de consultorios médicos.
-
-El objetivo es validar el funcionamiento del MVP mediante:
-
-- Pruebas unitarias.
-- Pruebas de integración.
-- Pruebas EndToEnd.
-- Evidencia de ejecución.
-- Reporte de coverage.
 
 ---
 
-## 2. Herramientas seleccionadas
+# Actividad 6 - Taller técnica de mantenimiento de software
 
-Para SaludYa se recomienda utilizar:
+## Información del proyecto
 
-| Herramienta | Uso |
+- **Proyecto:** SaludYa
+- **Universidad:** Corporación Universitaria Iberoamericana
+- **Programa:** Ingeniería de Software
+- **Asignatura:** Mantenimiento de Software
+- **Año:** 2026
+- **Técnica seleccionada:** Reingeniería de software
+- **Método de implementación:** Refactorización de código
+- **Rama de trabajo:** mantenimiento/actividad6-reingenieria
+- **Commit de referencia inicial:** 571bf3a
+
+## 1. Descripción de la actividad
+La presente actividad tiene como finalidad aplicar una técnica de mantenimiento de software sobre el proyecto SaludYa, un sistema web orientado a la gestión médica y administrativa de pacientes.
+
+La técnica seleccionada es la de reingeniería de software mediante refactorización del código fuente, buscando mejorar la estructura interna del mismo y reducir la duplicidad de código, facilitando futuros procesos de mantenimiento sin alterar las funcionalidades existentes.
+
+
+## 2. Objetivos
+
+### Objetivo general
+
+Aplicar la técnica de reingeniería de software en los módulos de admisión de pacientes y citas médicas del sistema SaludYa.
+
+### Objetivos específicos
+
+- Analizar la estructura del código fuente.
+- Identificar bloques de código duplicados.
+- Centralizar funciones y validaciones reutilizables.
+- Mejorar la organización y mantenibilidad del software.
+- Verificar el comportamiento mediante pruebas automatizadas.
+- Documentar los cambios mediante Git y GitHub.
+
+## 3. Tecnologías utilizadas
+
+| Tecnología | Uso |
 |---|---|
-| Jest | Pruebas unitarias del backend |
-| Supertest | Pruebas de integración sobre endpoints API |
-| Playwright | Pruebas EndToEnd del frontend desplegado |
+| JavaScript | Lenguaje de programación |
+| Node.js v24.14.1 | Entorno de ejecución |
+| npm 11.11.0 | Gestión de dependencias |
+| React | Desarrollo frontend |
+| Vite | Entorno de desarrollo frontend |
+| Express | Desarrollo backend y API REST |
+| MongoDB Atlas | Base de datos |
+| Mongoose | Gestión de datos |
+| JSDoc | Documentación del código |
+| Node Test Runner | Pruebas automatizadas |
+| Git | Control de versiones |
+| GitHub | Gestión del repositorio |
 
-Esta combinación se adapta al proyecto porque SaludYa está construido con:
+## 4. Plan de ejecución
 
-- React + Vite en frontend.
-- Node.js + Express en backend.
-- MongoDB Atlas como base de datos.
-- Render como entorno de producción.
+1. Verificación del estado inicial del repositorio.
+2. Creación de una rama independiente de mantenimiento.
+3. Generación de un respaldo del software.
+4. Análisis del código fuente.
+5. Identificación de código duplicado.
+6. Ejecución de pruebas automatizadas iniciales.
+7. Refactorización del módulo de admisión.
+8. Refactorización del módulo de citas médicas.
+9. Ejecución de pruebas posteriores a la intervención.
+10. Comparación de resultados.
+11. Documentación y registro de cambios.
 
----
+## 5. Respaldo del software
 
-## 3. Estructura recomendada
+Antes de realizar las modificaciones se generó un respaldo local mediante la herramienta Robocopy de Windows.
 
-```txt
-Proyect_SaludYa
-│
-├── backend
-│   ├── tests
-│   │   ├── factura.unit.test.js
-│   │   └── api.integration.test.js
-│   ├── app.js
-│   ├── package.json
-│   └── config
-│       └── server.js
-│
-└── frontend
-    ├── tests
-    │   └── saludya.e2e.spec.js
-    ├── package.json
-    └── src
+| Indicador | Resultado |
+|---|---:|
+| Archivos copiados | 524 |
+| Directorios copiados | 254 |
+| Tamaño del respaldo | 36,12 MB |
+| Errores | 0 |
+
+El respaldo incluye el código fuente y el historial local de Git, excluyendo las carpetas node_modules. No incluye un respaldo de la base de datos remota de MongoDB Atlas.
+
+## 6. Refactorización del módulo de admisión
+
+### Problema identificado
+
+El archivo paciente.controller.js contenía bloques de código repetidos en las funciones de creación y actualización de pacientes.
+
+Las principales duplicidades correspondían a:
+
+- Validación de siete campos obligatorios.
+- Invocaciones para el cálculo de edad.
+- Limpieza del detalle de alergias.
+- Preparación de los datos del paciente.
+
+### Solución implementada
+
+Se creó el archivo paciente.utils.js con las siguientes funciones reutilizables:
+
+- validarCamposObligatorios()
+- calcularEdad()
+- prepararDatosPaciente()
+
+Posteriormente, se modificó paciente.controller.js para utilizar las nuevas funciones.
+
+### Beneficios obtenidos
+
+- Reducción de código duplicado.
+- Separación de responsabilidades.
+- Reutilización de funciones.
+- Mayor legibilidad del código.
+- Facilidad para realizar futuros mantenimientos.
+
+## 7. Refactorización del módulo de citas médicas
+
+### Problema identificado
+
+El archivo cita.service.js contenía tres bloques similares de consulta mediante Cita.findOne() para verificar conflictos de disponibilidad al crear, editar y reprogramar citas médicas.
+
+### Solución implementada
+
+Se implementó la función reutilizable buscarConflictoCita(), encargada de centralizar la búsqueda de conflictos mediante los siguientes criterios:
+
+- Fecha de la cita.
+- Hora de la cita.
+- Identificador del médico.
+- Exclusión de citas canceladas.
+- Exclusión de la cita actual cuando corresponde.
+
+### Beneficios obtenidos
+
+- Centralización de la lógica de disponibilidad.
+- Reducción de bloques de consulta duplicados.
+- Mayor consistencia de las validaciones.
+- Facilidad de mantenimiento.
+- Conservación de las operaciones originales del servicio.
+
+## 8. Archivos modificados y creados
+
+| Archivo | Tipo de cambio |
+|---|---|
+| backend/modules/admision/paciente.controller.js | Modificado |
+| backend/modules/admision/paciente.utils.js | Creado |
+| backend/modules/citas/cita.service.js | Modificado |
+| backend/test/reingenieria.test.cjs | Creado |
+| README.md | Actualizado |
+
+## 9. Estructura de los archivos intervenidos
+
+```text
+Proyect_SaludYa/
+├── backend/
+│   ├── modules/
+│   │   ├── admision/
+│   │   │   ├── paciente.controller.js
+│   │   │   └── paciente.utils.js
+│   │   └── citas/
+│   │       └── cita.service.js
+│   └── test/
+│       └── reingenieria.test.cjs
+├── frontend/
+└── README.md
 ```
 
----
+## 10. Pruebas automatizadas
 
-# 4. Pruebas unitarias con Jest
+Se implementaron doce pruebas automatizadas utilizando el módulo node:test y node:assert/strict, incorporados en Node.js.
 
-## 4.1 Instalación
+Las pruebas utilizan dependencias simuladas y datos ficticios, evitando modificaciones sobre la base de datos real.
 
-Desde la carpeta del backend:
+### Ejecutar las pruebas
+
+Desde la raíz del proyecto:
 
 ```bash
-cd backend
-npm install --save-dev jest supertest
+node --test --test-reporter=spec backend/test/reingenieria.test.cjs
 ```
 
-## 4.2 Script en package.json
+### Casos de prueba
 
-En `backend/package.json`, agregar:
+| ID | Caso de prueba | Antes | Después |
+|---|---|---|---|
+| P01 | Registrar paciente correctamente | Aprobada | Aprobada |
+| P02 | Rechazar campos obligatorios vacíos | Aprobada | Aprobada |
+| P03 | Rechazar paciente duplicado | Aprobada | Aprobada |
+| P04 | Actualizar paciente correctamente | Aprobada | Aprobada |
+| P05 | Calcular edad del paciente | Aprobada | Aprobada |
+| P06 | Limpiar detalle de alergias | Aprobada | Aprobada |
+| P07 | Crear cita disponible | Aprobada | Aprobada |
+| P08 | Rechazar cita en horario ocupado | Aprobada | Aprobada |
+| P09 | Editar cita médica | Aprobada | Aprobada |
+| P10 | Reprogramar cita médica | Aprobada | Aprobada |
+| P11 | Rechazar reprogramación ocupada | Aprobada | Aprobada |
+| P12 | Excluir citas canceladas del filtro | Aprobada | Aprobada |
 
-```json
-"scripts": {
-  "start": "node config/server.js",
-  "test": "jest --coverage"
-}
+### Resultados generales
+
+| Indicador | Antes | Después |
+|---|---:|---:|
+| Pruebas ejecutadas | 12 | 12 |
+| Pruebas aprobadas | 12 | 12 |
+| Pruebas fallidas | 0 | 0 |
+| Porcentaje de aprobación | 100 % | 100 % |
+
+## 11. Comparación de resultados
+
+| Indicador | Antes | Después | Reducción |
+|---|---:|---:|---:|
+| Bloques de validación obligatoria | 2 | 1 | 50 % |
+| Bloques de limpieza de alergias | 2 | 1 | 50 % |
+| Bloques de consulta de citas | 3 | 1 | 66,67 % |
+| Total de bloques analizados | 7 | 3 | 57,14 % |
+
+La reducción del 57,14 % corresponde exclusivamente a los bloques de código analizados y no al tamaño total del software.
+
+Asimismo, la reducción de bloques Cita.findOne() representa una mejora estructural del código y no una disminución comprobada de consultas ejecutadas en MongoDB.
+
+## 12. Control de versiones
+
+Para el desarrollo de la actividad se creó una rama independiente denominada:
+
+```text
+mantenimiento/actividad6-reingenieria
 ```
 
-## 4.3 Crear carpeta de pruebas
+Esta estrategia permite implementar las modificaciones sin intervenir directamente la rama principal main.
 
-```bash
-cd backend
-mkdir tests
-```
+Repositorio:
 
-## 4.4 Archivo de prueba unitaria
+https://github.com/theyeyder/Proyect_SaludYa
 
-Crear:
 
-```txt
-backend/tests/factura.unit.test.js
-```
 
-Código:
-
-```js
-function formatoMoneda(valor) {
-  return `$${Number(valor || 0).toLocaleString("es-CO")}`;
-}
-
-describe("Pruebas unitarias - Facturación", () => {
-  test("Debe formatear correctamente un valor en pesos colombianos", () => {
-    expect(formatoMoneda(250000)).toBe("$250.000");
-  });
-
-  test("Debe retornar $0 cuando el valor es vacío", () => {
-    expect(formatoMoneda()).toBe("$0");
-  });
-
-  test("Debe calcular correctamente el total de una factura", () => {
-    const cantidad = 2;
-    const valorUnitario = 50000;
-    const total = cantidad * valorUnitario;
-
-    expect(total).toBe(100000);
-  });
-});
-```
-
-## 4.5 Ejecutar pruebas unitarias
-
-```bash
-cd backend
-npm test
-```
-
-Resultado esperado:
-
-```txt
-Test Suites: 1 passed
-Tests: 3 passed
-Coverage report generado
-```
-
----
-
-# 5. Pruebas de integración con Supertest
-
-## 5.1 Archivo de prueba
-
-Crear:
-
-```txt
-backend/tests/api.integration.test.js
-```
-
-Código:
-
-```js
-const request = require("supertest");
-const app = require("../app");
-
-describe("Pruebas de integración - API SaludYa", () => {
-  test("Debe responder la ruta principal del backend", async () => {
-    const res = await request(app).get("/");
-
-    expect(res.statusCode).toBe(200);
-    expect(res.body.message).toBe("API SaludYa funcionando");
-  });
-
-  test("Debe consultar pacientes desde la API", async () => {
-    const res = await request(app).get("/api/pacientes");
-
-    expect([200, 404, 500]).toContain(res.statusCode);
-  });
-
-  test("Debe consultar documentos médicos por identificación", async () => {
-    const res = await request(app).get("/api/documentos/CC/123456");
-
-    expect([200, 404, 500]).toContain(res.statusCode);
-  });
-});
-```
-
-## 5.2 Ejecutar pruebas de integración
-
-```bash
-cd backend
-npm test
-```
-
-Resultado esperado:
-
-```txt
-Test Suites: 2 passed
-Tests: 6 passed
-```
-
----
-
-# 6. Coverage de pruebas
-
-La actividad solicita un coverage aproximado del 85% en funcionalidades.
-
-Para generar el reporte:
-
-```bash
-cd backend
-npm test
-```
-
-Jest genera una carpeta:
-
-```txt
-backend/coverage
-```
-
-El reporte visual se encuentra en:
-
-```txt
-backend/coverage/lcov-report/index.html
-```
-
-Este reporte puede abrirse en el navegador y anexarse como evidencia en el documento final.
-
----
-
-# 7. Pruebas EndToEnd con Playwright
-
-## 7.1 Instalación
-
-Desde la carpeta del frontend:
-
-```bash
-cd frontend
-npm install --save-dev @playwright/test
-npx playwright install
-```
-
-## 7.2 Script en package.json
-
-En `frontend/package.json`, agregar:
-
-```json
-"scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "preview": "vite preview",
-  "test:e2e": "playwright test"
-}
-```
-
-## 7.3 Crear carpeta de pruebas
-
-```bash
-cd frontend
-mkdir tests
-```
-
-## 7.4 Archivo de prueba E2E
-
-Crear:
-
-```txt
-frontend/tests/saludya.e2e.spec.js
-```
-
-Código:
-
-```js
-import { test, expect } from "@playwright/test";
-
-const URL = "https://proyect-saludya.onrender.com";
-
-test("E2E 1 - Carga la pantalla de login de SaludYa", async ({ page }) => {
-  await page.goto(URL);
-
-  await expect(page.locator('input[name="username"]')).toBeVisible();
-  await expect(page.locator('input[name="password"]')).toBeVisible();
-  await expect(page.locator(".login-button")).toBeVisible();
-});
-
-test("E2E 2 - Valida campos vacíos en el login", async ({ page }) => {
-  await page.goto(URL);
-
-  await page.click(".login-button");
-
-  await expect(page.locator(".login-error")).toContainText(
-    "Por favor ingrese el usuario"
-  );
-});
-
-test("E2E 3 - Inicia sesión correctamente", async ({ page }) => {
-  await page.goto(URL);
-
-  await page.fill('input[name="username"]', "admin");
-  await page.fill('input[name="password"]', "123456");
-
-  await page.click(".login-button");
-
-  await page.waitForTimeout(3000);
-
-  await expect(page.locator(".login-card")).not.toBeVisible();
-});
-```
-
----
-
-# 8. Ejecutar pruebas EndToEnd
-
-Desde la carpeta `frontend`:
-
-```bash
-npm run test:e2e
-```
-
-También se puede ejecutar:
-
-```bash
-npx playwright test
-```
-
-Para ver el navegador durante la prueba:
-
-```bash
-npx playwright test --headed
-```
-
-Para ejecutar solo el archivo de SaludYa:
-
-```bash
-npx playwright test tests/saludya.e2e.spec.js --headed
-```
-
-Para abrir el reporte:
-
-```bash
-npx playwright show-report
-```
-
----
-
-# 9. Error común: require is not defined
-
-Si aparece este error:
-
-```txt
-ReferenceError: require is not defined in ES module scope
-```
-
-se debe a que el frontend usa:
-
-```json
-"type": "module"
-```
-
-Solución: usar `import` en lugar de `require`.
-
-Incorrecto:
-
-```js
-const { test, expect } = require("@playwright/test");
-```
-
-Correcto:
-
-```js
-import { test, expect } from "@playwright/test";
-```
-
----
-
-# 10. Evidencias para la entrega
-
-Para el documento final se deben anexar capturas de:
-
-1. Ejecución de `npm test` en backend.
-2. Reporte de coverage generado por Jest.
-3. Pruebas de integración ejecutadas.
-4. Ejecución de Playwright.
-5. Reporte de Playwright.
-6. Frontend desplegado.
-7. Backend desplegado.
-8. MongoDB Atlas conectado.
-
----
-
-# 11. Comandos principales utilizados
-
-## Backend
-
-```bash
-cd backend
-npm install --save-dev jest supertest
-npm test
-```
-
-## Frontend
-
-```bash
-cd frontend
-npm install --save-dev @playwright/test
-npx playwright install
-npm run test:e2e
-npx playwright test --headed
-npx playwright show-report
-```
-
-## Git
-
-```bash
-git add .
-git commit -m "Agrega pruebas automatizadas"
-git push origin main
-```
-
----
-
-# 12. URLs del proyecto
+# 13. URLs del proyecto
 
 ## Frontend
 
@@ -502,10 +247,29 @@ https://proyect-saludya-backend.onrender.com
 
 ---
 
-# 13. ConclusióN
+## Actualización general de mantenimiento
 
-Las pruebas implementadas permiten validar el correcto funcionamiento del MVP SaludYa. Con Jest se verifican funciones internas del backend, con Supertest se comprueba la comunicación con endpoints principales de la API y con Playwright se valida el comportamiento completo del sistema desde la perspectiva del usuario.
+- Se centraliza el origen de la API en `frontend/src/api/config.js` para los módulos conectados al backend, manteniendo Render por defecto. Para desarrollo local, configurar `VITE_API_BASE_URL=http://localhost:4000` en `frontend/.env` y reiniciar Vite.
+- Se recupera la sesión local de forma tolerante a JSON inválido en Inicio, Header, Sidebar y ProtectedRoute.
+- Se centraliza el reenvío de errores no capturados de los controladores de Express 4 en las rutas de los doce grupos de API, sin modificar las operaciones de negocio.
+- Se validan los tipos de las credenciales antes de consultar usuarios y se muestra el mensaje de login devuelto por el backend.
+- Se amplía `.gitignore` para archivos sensibles y locales. La exclusión no retira archivos ya versionados.
 
+### Criterios de aceptación y verificación
 
+1. Los módulos conservan sus rutas y el backend predeterminado; el origen puede configurarse localmente.
+2. Las excepciones de controladores llegan al middleware de errores.
+3. El login rechaza credenciales no textuales antes de consultar datos.
+4. Una sesión local inválida no bloquea la interfaz.
+5. Las 12 pruebas de reingeniería y las 9 pruebas adicionales deben aprobarse.
 
-Estas pruebas aportan confiabilidad al sistema, permiten detectar errores tempranos y sirven como evidencia técnica para la entrega final del proyecto.
+```bash
+node --test backend/test/*.test.cjs
+node --test frontend/test/actualizacion-general.test.js
+```
+
+En PowerShell se pueden indicar explícitamente ambos archivos de pruebas del backend. Para validar la compilación, ejecutar `npm run build` desde `frontend` con sus dependencias instaladas.
+
+### Alcance y limitaciones
+
+Mantenimiento perfectivo y preventivo transversal: configuración, manejo de errores y robustez. No implica nuevas funcionalidades clínicas en cada módulo ni una auditoría de seguridad completa. Pendiente migrar contraseñas a hashes, exigir un secreto JWT seguro y aplicar autorización en el servidor antes de un despliegue con datos reales. No se modifican datos ni esquemas de MongoDB. Las pruebas aisladas no sustituyen pruebas de integración.

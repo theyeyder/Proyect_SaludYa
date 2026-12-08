@@ -1,1 +1,2 @@
-export async function listarFacturas(){ return fetch('/api/facturas'); }
+import { apiUrl } from "./config.js";
+export async function listarFacturas(){ return fetch(apiUrl("facturas")); }
