@@ -1,6 +1,7 @@
+import { apiUrl } from "../../api/config.js";
 import { useState } from "react";
 
-const API_URL = "https://proyect-saludya-backend.onrender.com/api/pacientes";
+const API_URL = apiUrl("pacientes");
 
 const initialForm = {
   nombres: "",

@@ -1,1 +1,2 @@
-export async function listarHistorias(){ return fetch('/api/historias'); }
+import { apiUrl } from "./config.js";
+export async function listarHistorias(){ return fetch(apiUrl("historias")); }

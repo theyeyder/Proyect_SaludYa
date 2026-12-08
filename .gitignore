@@ -3,3 +3,12 @@ node_modules/
 dist/
 build/
 coverage/
+
+# Archivos locales y sensibles
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+uploads/
+.cache/

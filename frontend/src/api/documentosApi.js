@@ -1,1 +1,2 @@
-export async function buscarDocumentos(tipoDocumento, numeroDocumento){ return fetch(`/api/documentos/${tipoDocumento}/${numeroDocumento}`); }
+import { apiUrl } from "./config.js";
+export async function buscarDocumentos(tipoDocumento, numeroDocumento){ return fetch(apiUrl(`documentos/${encodeURIComponent(tipoDocumento)}/${encodeURIComponent(numeroDocumento)}`)); }

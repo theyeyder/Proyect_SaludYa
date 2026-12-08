@@ -1,4 +1,5 @@
-const BASE_URL = "https://proyect-saludya-backend.onrender.com/api/usuarios";
+import { apiUrl } from "./config.js";
+const BASE_URL = apiUrl("usuarios");
 
 export async function crearUsuario(data) {
   const response = await fetch(BASE_URL, {

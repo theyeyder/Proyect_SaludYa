@@ -1,21 +1,22 @@
+const asyncRoute = require("../../utils/asyncRoute");
 const router = require("express").Router();
 
 const controller = require("./factura.controller");
 
-router.get("/", controller.obtenerFacturas);
+router.get("/", asyncRoute(controller.obtenerFacturas));
 
-router.get("/:id", controller.obtenerFacturaPorId);
+router.get("/:id", asyncRoute(controller.obtenerFacturaPorId));
 
 router.get(
   "/paciente/:pacienteId",
-  controller.obtenerFacturasPorPaciente
+  asyncRoute(controller.obtenerFacturasPorPaciente)
 );
 
-router.post("/", controller.crearFactura);
+router.post("/", asyncRoute(controller.crearFactura));
 
 router.patch(
   "/:id/estado",
-  controller.cambiarEstadoFactura
+  asyncRoute(controller.cambiarEstadoFactura)
 );
 
 module.exports = router;

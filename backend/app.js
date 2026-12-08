@@ -52,6 +52,7 @@ const documentoRoutes = require(
 );
 
 const app = express();
+app.disable("x-powered-by");
 
 app.use(cors());
 app.use(express.json());
@@ -92,5 +93,17 @@ app.use("/api/tipos-consulta", tipoConsultaRoutes);
 app.use("/api/laboratorios", laboratorioRoutes);
 
 app.use("/api/medicamentos", medicamentoRoutes);
+
+// Manejo de errores no capturados en los controladores.
+app.use((error, req, res, next) => {
+  if (res.headersSent) return next(error);
+  const status = error.type === "entity.parse.failed" ? 400 :
+    error.type === "entity.too.large" ? 413 : 500;
+  return res.status(status).json({
+    ok: false,
+    message: status === 400 ? "JSON invalido" :
+      status === 413 ? "Solicitud demasiado grande" : "Error interno del servidor",
+  });
+});
 
 module.exports = app;

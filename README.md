@@ -247,4 +247,29 @@ https://proyect-saludya-backend.onrender.com
 
 ---
 
+## Actualización general de mantenimiento
 
+- Se centraliza el origen de la API en `frontend/src/api/config.js` para los módulos conectados al backend, manteniendo Render por defecto. Para desarrollo local, configurar `VITE_API_BASE_URL=http://localhost:4000` en `frontend/.env` y reiniciar Vite.
+- Se recupera la sesión local de forma tolerante a JSON inválido en Inicio, Header, Sidebar y ProtectedRoute.
+- Se centraliza el reenvío de errores no capturados de los controladores de Express 4 en las rutas de los doce grupos de API, sin modificar las operaciones de negocio.
+- Se validan los tipos de las credenciales antes de consultar usuarios y se muestra el mensaje de login devuelto por el backend.
+- Se amplía `.gitignore` para archivos sensibles y locales. La exclusión no retira archivos ya versionados.
+
+### Criterios de aceptación y verificación
+
+1. Los módulos conservan sus rutas y el backend predeterminado; el origen puede configurarse localmente.
+2. Las excepciones de controladores llegan al middleware de errores.
+3. El login rechaza credenciales no textuales antes de consultar datos.
+4. Una sesión local inválida no bloquea la interfaz.
+5. Las 12 pruebas de reingeniería y las 9 pruebas adicionales deben aprobarse.
+
+```bash
+node --test backend/test/*.test.cjs
+node --test frontend/test/actualizacion-general.test.js
+```
+
+En PowerShell se pueden indicar explícitamente ambos archivos de pruebas del backend. Para validar la compilación, ejecutar `npm run build` desde `frontend` con sus dependencias instaladas.
+
+### Alcance y limitaciones
+
+Mantenimiento perfectivo y preventivo transversal: configuración, manejo de errores y robustez. No implica nuevas funcionalidades clínicas en cada módulo ni una auditoría de seguridad completa. Pendiente migrar contraseñas a hashes, exigir un secreto JWT seguro y aplicar autorización en el servidor antes de un despliegue con datos reales. No se modifican datos ni esquemas de MongoDB. Las pruebas aisladas no sustituyen pruebas de integración.

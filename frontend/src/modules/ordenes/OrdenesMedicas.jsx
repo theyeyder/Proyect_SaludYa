@@ -1,12 +1,13 @@
+import { apiUrl } from "../../api/config.js";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "./ordenes.css";
 
-const API_ORDENES = "https://proyect-saludya-backend.onrender.com/api/ordenes";
-const API_MEDICAMENTOS = "https://proyect-saludya-backend.onrender.com/api/medicamentos";
-const API_PROCEDIMIENTOS = "https://proyect-saludya-backend.onrender.com/api/procedimientos";
-const API_LABORATORIOS = "https://proyect-saludya-backend.onrender.com/api/laboratorios";
+const API_ORDENES = apiUrl("ordenes");
+const API_MEDICAMENTOS = apiUrl("medicamentos");
+const API_PROCEDIMIENTOS = apiUrl("procedimientos");
+const API_LABORATORIOS = apiUrl("laboratorios");
 
 export default function OrdenesMedicas({ historia, paciente, cita, onClose }) {
   const navigate = useNavigate();

@@ -1,8 +1,9 @@
+const asyncRoute = require("../../utils/asyncRoute");
 const router = require("express").Router();
 const controller = require("./documento.controller");
 
-router.get("/", controller.obtenerDocumentos);
-router.get("/:tipoDocumento/:numeroDocumento", controller.buscarDocumentosPaciente);
-router.post("/", controller.crearDocumento);
+router.get("/", asyncRoute(controller.obtenerDocumentos));
+router.get("/:tipoDocumento/:numeroDocumento", asyncRoute(controller.buscarDocumentosPaciente));
+router.post("/", asyncRoute(controller.crearDocumento));
 
 module.exports = router;

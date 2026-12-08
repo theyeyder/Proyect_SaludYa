@@ -1,9 +1,10 @@
+import { leerUsuario } from "../utils/session.js";
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import "./Sidebar.css";
 
 export default function Sidebar() {
-  const usuario = JSON.parse(localStorage.getItem("usuario") || "null");
+  const usuario = leerUsuario();
   const rol = usuario?.nivelAcceso;
   const location = useLocation();
 

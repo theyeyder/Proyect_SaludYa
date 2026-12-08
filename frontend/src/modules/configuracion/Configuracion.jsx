@@ -1,12 +1,13 @@
+import { apiUrl } from "../../api/config.js";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import "./configuracion.css";
 
-const API_URL = "https://proyect-saludya-backend.onrender.com/api/usuarios";
-const API_PROCEDIMIENTOS = "https://proyect-saludya-backend.onrender.com/api/procedimientos";
-const API_TIPOS_CONSULTA = "https://proyect-saludya-backend.onrender.com/api/tipos-consulta";
-const API_LABORATORIOS = "https://proyect-saludya-backend.onrender.com/api/laboratorios";
-const API_MEDICAMENTOS = "https://proyect-saludya-backend.onrender.com/api/medicamentos";
+const API_URL = apiUrl("usuarios");
+const API_PROCEDIMIENTOS = apiUrl("procedimientos");
+const API_TIPOS_CONSULTA = apiUrl("tipos-consulta");
+const API_LABORATORIOS = apiUrl("laboratorios");
+const API_MEDICAMENTOS = apiUrl("medicamentos");
 
 const initialForm = {
   username: "",

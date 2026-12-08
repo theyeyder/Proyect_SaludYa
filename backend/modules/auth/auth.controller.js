@@ -14,7 +14,11 @@ const { generarToken } = require("../../utils/jwt");
 const Usuario = require("../configuracion/usuario.model");
 
 exports.login = async (req, res) => {
-  const { username, password } = req.body;
+  const { username, password } = req.body || {};
+  if (typeof username !== "string" || typeof password !== "string" ||
+      !username.trim() || !password.trim()) {
+    return res.status(400).json({ ok: false, message: "Usuario y contraseña requeridos" });
+  }
   const usuario = await Usuario.findOne({ username, password, estado: true });
 
   if (!usuario) {

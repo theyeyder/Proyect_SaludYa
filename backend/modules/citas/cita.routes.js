@@ -1,13 +1,14 @@
+const asyncRoute = require("../../utils/asyncRoute");
 const router = require("express").Router();
 
 const controller = require("./cita.controller");
 
-router.post("/", controller.crearCita);
+router.post("/", asyncRoute(controller.crearCita));
 
-router.get("/", controller.obtenerCitas);
+router.get("/", asyncRoute(controller.obtenerCitas));
 
-router.put("/:id/estado", controller.actualizarEstado);
+router.put("/:id/estado", asyncRoute(controller.actualizarEstado));
 
-router.put("/:id/reprogramar", controller.reprogramarCita);
-router.put("/:id", controller.editarCita);
+router.put("/:id/reprogramar", asyncRoute(controller.reprogramarCita));
+router.put("/:id", asyncRoute(controller.editarCita));
 module.exports = router;

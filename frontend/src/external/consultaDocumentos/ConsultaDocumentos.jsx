@@ -1,8 +1,9 @@
+import { apiUrl, API_ORIGIN } from "../../api/config.js";
 import { useState } from "react";
 import "./consultaDocumentos.css";
 
-const API_DOCUMENTOS = "https://proyect-saludya-backend.onrender.com/api/documentos";
-const API_PACIENTES = "https://proyect-saludya-backend.onrender.com/api/pacientes";
+const API_DOCUMENTOS = apiUrl("documentos");
+const API_PACIENTES = apiUrl("pacientes");
 
 export default function ConsultaDocumentos() {
   const [tipoDocumento, setTipoDocumento] = useState("CC");
@@ -56,7 +57,7 @@ export default function ConsultaDocumentos() {
 
     return archivoUrl.startsWith("http")
       ? archivoUrl
-      : `https://proyect-saludya-backend.onrender.com${archivoUrl}`;
+      : `${API_ORIGIN}${archivoUrl}`;
   };
 
   const abrirDocumento = (archivoUrl) => {

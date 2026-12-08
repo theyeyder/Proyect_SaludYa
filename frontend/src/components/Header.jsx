@@ -1,7 +1,8 @@
+import { leerUsuario } from "../utils/session.js";
 import "./header.css";
 
 export default function Header() {
-  const usuario = JSON.parse(localStorage.getItem("usuario") || "null");
+  const usuario = leerUsuario();
 
   const cerrarSesion = () => {
     localStorage.removeItem("token");

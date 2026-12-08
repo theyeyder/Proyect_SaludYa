@@ -1,3 +1,4 @@
+const asyncRoute = require("../../utils/asyncRoute");
 const router = require("express").Router();
 
 const controller = require("./historia.controller");
@@ -6,31 +7,31 @@ const controller = require("./historia.controller");
 
 router.get(
   "/",
-  controller.obtenerHistorias
+  asyncRoute(controller.obtenerHistorias)
 );
 
 router.get(
   "/paciente/:pacienteId",
-  controller.obtenerHistoriasPorPaciente
+  asyncRoute(controller.obtenerHistoriasPorPaciente)
 );
 
 router.get(
   "/:id",
-  controller.obtenerHistoriaPorId
+  asyncRoute(controller.obtenerHistoriaPorId)
 );
 
 router.post(
   "/",
-  controller.crearHistoria
+  asyncRoute(controller.crearHistoria)
 );
 router.put(
   "/:id",
-  controller.actualizarHistoria
+  asyncRoute(controller.actualizarHistoria)
 );
 
 router.patch(
   "/:id/finalizar",
-  controller.finalizarHistoria
+  asyncRoute(controller.finalizarHistoria)
 );
 
 module.exports = router;
